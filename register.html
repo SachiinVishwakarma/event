@@ -103,6 +103,7 @@
     // 1. Paste your Web App URL here!
     const scriptURL = 'https://script.google.com/macros/s/AKfycbwEBKYi-_e-FuZwXHV6CTCXQw9K4Z0P47Hwxe6-Td86q8R75BDHn0eGGMrvxGvorhgbsw/exec';
 
+
     const form = document.forms['submit-to-google-sheet'];
 
     form.addEventListener('submit', e => {
@@ -114,19 +115,25 @@
       submitBtn.innerText = "Submitting...";
       submitBtn.disabled = true;
 
-      fetch(scriptURL, { method: 'POST', body: new FormData(form) })
-        .then(response => {
-          alert("Registration Successful! Please check your email.");
-          form.reset();
-          submitBtn.innerText = originalText;
-          submitBtn.disabled = false;
+      fetch(scriptURL, { method: "POST", body: new FormData(form) })
+        .then(res => res.json())
+        .then(data => {
+          if (data.result === "success") {
+            alert("✅ Registration Successful!\nCheck your email for verification.\nYour ID: " + data.registrationId);
+            form.reset();
+          } else {
+            alert("❌ " + data.message);
+          }
         })
         .catch(error => {
-          alert("Error! Please try again.");
-          console.error('Error!', error.message);
+          alert("❌ Error! Please try again.");
+          console.error("Error!", error.message);
+        })
+        .finally(() => {
           submitBtn.innerText = originalText;
           submitBtn.disabled = false;
         });
+
     });
   </script>
 
