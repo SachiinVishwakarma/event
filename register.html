@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>TECH FEST 2026 | Register</title>
+  <link rel="stylesheet" href="assets/css/style.css" />
+</head>
+
+<body>
+
+  <header>
+    <div class="container nav">
+      <div class="brand">
+        <div class="logoDot"></div>
+        <h1>TECH FEST 2026</h1>
+      </div>
+      <nav>
+        <button class="menuBtn">☰</button>
+        <ul>
+          <li><a href="index.html">Home</a></li>
+          <li><a href="about.html">About</a></li>
+          <li><a href="events.html">Events</a></li>
+          <li><a href="schedule.html">Schedule</a></li>
+          <li><a href="register.html">Register</a></li>
+          <li><a href="contact.html">Contact</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <section class="section">
+    <div class="container">
+      <div class="sectionTitle">
+        <div>
+          <h3>Register Now</h3>
+          <p>Fill details and confirm participation</p>
+        </div>
+      </div>
+
+      <form id="regForm" class="card" name="submit-to-google-sheet">
+        <div class="formWrap">
+
+          <div class="field">
+            <label>Full Name</label>
+            <input required type="text" name="Full Name" placeholder="Your Name">
+          </div>
+
+          <div class="field">
+            <label>College Name</label>
+            <input required type="text" name="College Name" placeholder="Your College">
+          </div>
+
+          <div class="field">
+            <label>Email</label>
+            <input required type="email" name="Email" placeholder="example@gmail.com">
+          </div>
+
+          <div class="field">
+            <label>Phone</label>
+            <input required type="tel" name="Phone Number" placeholder="+91 XXXXX XXXXX">
+          </div>
+
+          <div class="field">
+            <label>Select Event</label>
+            <select required name="Event">
+              <option value="">Choose event</option>
+              <option value="Dance War">Dance War</option>
+              <option value="HackSprint">HackSprint</option>
+              <option value="Treasure Hunt">Treasure Hunt</option>
+            </select>
+          </div>
+
+          <div class="field">
+            <label>Team Size</label>
+            <select required name="Team Size">
+              <option value="">Select size</option>
+              <option value="Solo (1)">Solo (1)</option>
+              <option value="2 Members">2 Members</option>
+              <option value="3 Members">3 Members</option>
+              <option value="4 Members">4 Members</option>
+              <option value="5+ Members">5+ Members</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="btnRow" style="margin-top:16px;">
+          <button class="btnSnake btnPrimary" type="submit"><span>Submit Registration</span></button>
+          <button class="btnSnake btnGhost" type="reset"><span>Reset</span></button>
+        </div>
+      </form>
+    </div>
+  </section>
+
+  <footer>
+    <div class="container">
+      © 2026 TECH FEST • Register Page
+    </div>
+  </footer>
+
+  <script>
+    // 1. Paste your Web App URL here!
+    const scriptURL = 'https://script.google.com/macros/s/AKfycbwEBKYi-_e-FuZwXHV6CTCXQw9K4Z0P47Hwxe6-Td86q8R75BDHn0eGGMrvxGvorhgbsw/exec';
+
+    const form = document.forms['submit-to-google-sheet'];
+
+    form.addEventListener('submit', e => {
+      e.preventDefault();
+
+      // Optional: Change button text to indicate loading
+      const submitBtn = form.querySelector('button[type="submit"]');
+      const originalText = submitBtn.innerText;
+      submitBtn.innerText = "Submitting...";
+      submitBtn.disabled = true;
+
+      fetch(scriptURL, { method: 'POST', body: new FormData(form) })
+        .then(response => {
+          alert("Registration Successful! Please check your email.");
+          form.reset();
+          submitBtn.innerText = originalText;
+          submitBtn.disabled = false;
+        })
+        .catch(error => {
+          alert("Error! Please try again.");
+          console.error('Error!', error.message);
+          submitBtn.innerText = originalText;
+          submitBtn.disabled = false;
+        });
+    });
+  </script>
+
+  <script src="assets/js/script.js"></script>
+</body>
+
+</html>
