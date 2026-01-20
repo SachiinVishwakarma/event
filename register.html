@@ -43,13 +43,26 @@
         <div class="formWrap">
 
           <div class="field">
-            <label>Full Name</label>
-            <input required type="text" name="Full Name" placeholder="Your Name">
+            <label>Team Leader Name</label>
+            <input required type="text" name="Team Leader Name" placeholder="Enter leader name">
+          </div>
+
+          <div class="field">
+            <label>Team Name</label>
+            <input required type="text" name="Team Name" placeholder="Enter team name">
+          </div>
+
+          <div class="field">
+            <label>Team Member Name</label>
+            <textarea required name="Team Member Name" rows="3" placeholder="Example:
+Member 1 - Name
+Member 2 - Name
+Member 3 - Name"></textarea>
           </div>
 
           <div class="field">
             <label>College Name</label>
-            <input required type="text" name="College Name" placeholder="Your College">
+            <input required type="text" name="College Name" placeholder="Enter your college name">
           </div>
 
           <div class="field">
@@ -58,17 +71,21 @@
           </div>
 
           <div class="field">
-            <label>Phone</label>
+            <label>Phone Number</label>
             <input required type="tel" name="Phone Number" placeholder="+91 XXXXX XXXXX">
           </div>
 
           <div class="field">
-            <label>Select Event</label>
-            <select required name="Event">
-              <option value="">Choose event</option>
-              <option value="Dance War">Dance War</option>
-              <option value="HackSprint">HackSprint</option>
-              <option value="Treasure Hunt">Treasure Hunt</option>
+            <label>Selected Domain</label>
+            <select required name="Selected Domain">
+              <option value="">Choose domain</option>
+              <option value="Web Development">Web Development</option>
+              <option value="App Development">App Development</option>
+              <option value="AI / ML">AI / ML</option>
+              <option value="Cyber Security">Cyber Security</option>
+              <option value="UI/UX Design">UI/UX Design</option>
+              <option value="IoT">IoT</option>
+
             </select>
           </div>
 
@@ -80,9 +97,9 @@
               <option value="2 Members">2 Members</option>
               <option value="3 Members">3 Members</option>
               <option value="4 Members">4 Members</option>
-              <option value="5+ Members">5+ Members</option>
             </select>
           </div>
+
         </div>
 
         <div class="btnRow" style="margin-top:16px;">
@@ -90,6 +107,7 @@
           <button class="btnSnake btnGhost" type="reset"><span>Reset</span></button>
         </div>
       </form>
+
     </div>
   </section>
 
